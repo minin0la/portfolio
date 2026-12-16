@@ -121,6 +121,7 @@ const sheetTitle = document.getElementById("sheetTitle");
 const sheetBar = document.getElementById("sheetBar");
 const sections = [...document.querySelectorAll("[data-sheet]")];
 const navLinks = [...nav.querySelectorAll("a")];
+const footer = document.querySelector(".footer");
 
 function onScroll() {
   const mid = window.innerHeight * 0.4;
@@ -132,7 +133,8 @@ function onScroll() {
 
   const max = document.documentElement.scrollHeight - window.innerHeight;
   sheetBar.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
-  indicator.classList.toggle("show", window.scrollY > window.innerHeight * 0.5);
+  const footerVisible = footer.getBoundingClientRect().top < window.innerHeight;
+  indicator.classList.toggle("show", window.scrollY > window.innerHeight * 0.5 && !footerVisible);
 }
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
