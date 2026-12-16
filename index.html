@@ -3,267 +3,319 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111214" />
   <title>Natawat Hebnak — Cloud Engineer</title>
-  <meta name="description" content="Natawat Hebnak — Cloud Engineer in Singapore working on AWS, Azure, RHEL, Terraform and security hardening." />
+  <meta name="description" content="Natawat Hebnak — Cloud Engineer in Singapore. RHEL fleets on AWS and Azure: patching, CIS hardening, Terraform and automation." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+  </script>
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="paper" aria-hidden="true"></div>
 
-  <header class="nav">
-    <div class="container nav-inner">
-      <a href="#top" class="logo"><span class="prompt">~$</span> natawat</a>
-      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-      <nav class="nav-links">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#homelab">Home Lab</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact" class="nav-cta">Contact</a>
-      </nav>
-    </div>
+  <!-- CAD-style crosshair (desktop pointers only) -->
+  <div class="crosshair" aria-hidden="true">
+    <div class="ch-x"></div>
+    <div class="ch-y"></div>
+    <div class="ch-readout">X 0000 · Y 0000</div>
+  </div>
+
+  <header class="topbar">
+    <a class="mark" href="#top" aria-label="Back to top">NH<span>/</span>CE</a>
+    <nav class="nav" id="nav">
+      <a href="#about"><i>01</i>About</a>
+      <a href="#experience"><i>02</i>Experience</a>
+      <a href="#homelab"><i>03</i>Home Lab</a>
+      <a href="#skills"><i>04</i>Skills</a>
+      <a href="#education"><i>05</i>Education</a>
+      <a href="#contact"><i>06</i>Contact</a>
+    </nav>
+    <div class="clock" title="Local time in Singapore"><span class="led"></span>SGT <span id="clock">--:--:--</span></div>
+    <button class="menu-btn" aria-controls="nav" aria-expanded="false">Menu</button>
   </header>
 
   <main id="top">
-    <!-- HERO -->
-    <section class="hero container">
-      <div class="hero-text">
-        <p class="eyebrow"><span class="dot"></span> Available for new opportunities · Singapore</p>
-        <h1>Natawat Hebnak</h1>
-        <h2 class="role">Cloud Engineer <span class="muted">/ AWS · Azure · RHEL</span></h2>
-        <p class="lead">
-          I keep fleets of Linux servers patched, hardened and observable across two clouds,
-          and I automate the repetitive parts with Terraform, Ansible, Bash and Python.
+    <!-- ============ HERO ============ -->
+    <section class="hero" data-sheet="00" data-title="Overview">
+      <div class="fleet" id="fleet">
+        <span class="fleet-label" data-anchor="aws">AWS</span>
+        <span class="fleet-label" data-anchor="azure">AZURE</span>
+        <span class="fleet-label small" data-anchor="ci">GITLAB CI → TERRAFORM</span>
+        <div class="vm-tip" id="vmTip"></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="kicker"><span class="tick"></span>Cloud Engineer · Singapore</p>
+        <h1 class="headline" aria-label="Natawat Hebnak">
+          <span class="line">Natawat</span>
+          <span class="line outline">Hebnak</span>
+        </h1>
+        <p class="hero-lead">
+          I keep fleets of RHEL servers <b>patched</b>, <b>hardened</b> and <b>watched</b> across AWS and Azure,
+          and automate the repetitive parts with Terraform, Ansible, Bash and Python.
         </p>
-        <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary">Get in touch</a>
-          <a href="Natawat_Hebnak_Cloud_Engineer_Resume_v13.pdf" class="btn btn-ghost" download>Download resume ↓</a>
-        </div>
-        <div class="socials">
-          <a href="https://github.com/minin0la" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://linkedin.com/in/natawat-hebnak" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="mailto:natawat@hebnak.com">natawat@hebnak.com</a>
+        <div class="hero-cta">
+          <a class="btn" href="#contact"><span>Get in touch</span><i>→</i></a>
+          <a class="btn ghost" href="Natawat_Hebnak_Cloud_Engineer_Resume_v13.pdf" download><span>Resume.pdf</span><i>↓</i></a>
         </div>
       </div>
 
-      <div class="terminal" aria-label="Terminal summary">
-        <div class="terminal-bar">
-          <span class="tl red"></span><span class="tl yellow"></span><span class="tl green"></span>
-          <span class="terminal-title">natawat@cloud: ~</span>
-        </div>
-        <pre class="terminal-body"><code id="typed"></code><span class="cursor">▋</span></pre>
+      <div class="fleet-status" id="fleetStatus">
+        <span class="fs-dot"></span><span class="fs-text">FLEET IDLE</span>
       </div>
+      <p class="fig-caption">Fig. 1 — RHEL hosts across two clouds (illustrative). Hover a host, drag to rotate.</p>
+
+      <table class="titleblock" aria-label="Profile summary">
+        <tr><th>Engineer</th><td>N. Hebnak</td></tr>
+        <tr><th>Discipline</th><td>Cloud · Linux · Security</td></tr>
+        <tr><th>Location</th><td>Singapore</td></tr>
+        <tr><th>Status</th><td><span class="led"></span>Open to roles</td></tr>
+        <tr><th>Sheet</th><td>00 / 06</td></tr>
+      </table>
     </section>
 
-    <!-- STATS -->
-    <section class="container stats" id="about">
-      <div class="stat"><span class="stat-num">90+</span><span class="stat-label">RHEL VMs managed</span></div>
-      <div class="stat"><span class="stat-num">2</span><span class="stat-label">Clouds: AWS &amp; Azure</span></div>
-      <div class="stat"><span class="stat-num">2.5+</span><span class="stat-label">Years in cloud engineering</span></div>
-      <div class="stat"><span class="stat-num">CIS</span><span class="stat-label">Hardened with OpenSCAP</span></div>
-    </section>
-
-    <section class="container about reveal">
-      <div class="section-head">
-        <span class="section-num">01</span>
-        <h3>About</h3>
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>AWS</span><span>Azure</span><span>RHEL</span><span>Terraform</span><span>GitLab CI/CD</span><span>Ansible</span><span>OpenSCAP</span><span>Tenable Nessus</span><span>CloudWatch</span><span>Azure Monitor</span><span>Proxmox</span><span>TrueNAS</span><span>OPNsense</span><span>Traefik</span><span>CrowdSec</span><span>Grafana</span>
+        <span>AWS</span><span>Azure</span><span>RHEL</span><span>Terraform</span><span>GitLab CI/CD</span><span>Ansible</span><span>OpenSCAP</span><span>Tenable Nessus</span><span>CloudWatch</span><span>Azure Monitor</span><span>Proxmox</span><span>TrueNAS</span><span>OPNsense</span><span>Traefik</span><span>CrowdSec</span><span>Grafana</span>
       </div>
-      <div class="about-grid">
-        <p>
-          I'm a Cloud Engineer at <strong>NCS Group</strong> with 2.5+ years of experience managing
-          90+ RHEL Linux VMs on AWS and Azure. My day-to-day centres on
-          <strong>patching automation</strong>, <strong>CIS hardening</strong>,
-          <strong>vulnerability remediation</strong> and <strong>Terraform with GitLab CI/CD</strong>.
+    </div>
+
+    <!-- ============ 01 ABOUT ============ -->
+    <section class="sheet" id="about" data-sheet="01" data-title="About">
+      <header class="sheet-head reveal">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="sheet-meta"><span>Sheet 01 / 06</span><span>Profile &amp; scope</span></div>
+        <h2>About</h2>
+      </header>
+
+      <div class="about">
+        <p class="statement reveal">
+          Cloud Engineer at NCS Group. I look after 90+ RHEL Linux VMs on AWS and Azure, focused on
+          <u>patching automation</u>, <u>CIS hardening</u>, <u>vulnerability remediation</u> and
+          <u>Terraform with GitLab CI/CD</u>. At home I run a self-hosted lab, where I try tools before I trust them in production.
         </p>
-        <p>
-          Outside work I run a self-hosted home lab: Proxmox virtualization, backups to a TrueNAS NAS,
-          and a segmented VLAN network on OPNsense and UniFi. It's where I try out the tools before I trust them
-          in production.
-        </p>
+
+        <dl class="spec reveal">
+          <div><dt>Fleet</dt><dd>90+ <small>RHEL VMs</small></dd></div>
+          <div><dt>Clouds</dt><dd>2 <small>AWS · Azure</small></dd></div>
+          <div><dt>Experience</dt><dd>2.5+ <small>years</small></dd></div>
+          <div><dt>Baseline</dt><dd>CIS <small>via OpenSCAP</small></dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="container reveal" id="experience">
-      <div class="section-head">
-        <span class="section-num">02</span>
-        <h3>Experience</h3>
+    <!-- ============ 02 EXPERIENCE ============ -->
+    <section class="sheet" id="experience" data-sheet="02" data-title="Experience">
+      <header class="sheet-head reveal">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="sheet-meta"><span>Sheet 02 / 06</span><span>Work log</span></div>
+        <h2>Experience</h2>
+      </header>
+
+      <article class="job">
+        <div class="job-side">
+          <div class="job-years">2024<span>—</span>Now</div>
+          <h3 class="job-org">NCS Group</h3>
+          <p class="job-role">Cloud Engineer</p>
+          <p class="job-loc">Singapore · Jun 2024 – Present</p>
+        </div>
+        <ol class="job-log">
+          <li class="reveal"><span class="log-id">02.01</span><p>Automated monthly RHEL patching across both clouds with <b>AWS Patch Manager</b> and <b>Azure Update Manager</b>, cutting patching time from 5 hours to 2.</p></li>
+          <li class="reveal"><span class="log-id">02.02</span><p>Harden RHEL servers to the <b>CIS Benchmark</b> with OpenSCAP, and remediate weekly <b>Tenable Nessus</b> findings.</p></li>
+          <li class="reveal"><span class="log-id">02.03</span><p>Provision infrastructure as code with <b>Terraform</b> via <b>GitLab CI/CD</b> and support application deployments.</p></li>
+          <li class="reveal"><span class="log-id">02.04</span><p>Automate operational tasks with Bash, Python and Ansible, including scripts that cut monthly report generation from 8 hours to 4.</p></li>
+          <li class="reveal"><span class="log-id">02.05</span><p>Implement monitoring with <b>AWS CloudWatch</b> and <b>Azure Monitor</b>, including custom logs, Log Analytics workspaces and Data Collection Rules.</p></li>
+          <li class="reveal"><span class="log-id">02.06</span><p>Manage IAM/RBAC roles and review local user accounts monthly.</p></li>
+          <li class="reveal"><span class="log-id">02.07</span><p>Administer Tectia servers used for SFTP file transfer, and handle certificate renewals and SSH key management.</p></li>
+          <li class="reveal"><span class="log-id">02.08</span><p>Provide on-call standby support, joining incident calls and checking servers; prepare security audit evidence and mentor teammates.</p></li>
+        </ol>
+      </article>
+
+      <article class="job">
+        <div class="job-side">
+          <div class="job-years">2021</div>
+          <h3 class="job-org">Panasonic R&amp;D Center Singapore</h3>
+          <p class="job-role">Full Stack Developer Intern</p>
+          <p class="job-loc">Singapore · Jul 2021 – Dec 2021</p>
+        </div>
+        <ol class="job-log">
+          <li class="reveal"><span class="log-id">02.09</span><p>Built face recognition server-client software for thermal-RGB cameras (<b>Python, C++, Django</b>) and a <b>React</b> data marketplace frontend.</p></li>
+        </ol>
+      </article>
+    </section>
+
+    <!-- ============ 03 HOME LAB ============ -->
+    <section class="sheet" id="homelab" data-sheet="03" data-title="Home Lab">
+      <header class="sheet-head reveal">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="sheet-meta"><span>Sheet 03 / 06</span><span>Aug 2022 — Present</span></div>
+        <h2>Home Lab</h2>
+      </header>
+
+      <div class="topo-scroll">
+        <svg class="topology" id="topology" viewBox="0 0 1000 440" role="img" aria-label="Home lab network: Internet to Cloudflare to a UniFi gateway, then Proxmox and TrueNAS, with VPN remote access into the UniFi gateway and backups from Proxmox to TrueNAS.">
+          <!-- packet routes (invisible) -->
+          <path id="r-in" d="M140 200 H740 V100 H775" class="route" />
+          <path id="r-vpn" d="M485 338 V200 H740 V100 H775" class="route" />
+          <path id="r-bk" d="M870 132 V298" class="route" />
+
+          <!-- links -->
+          <g class="links">
+            <path pathLength="1" d="M140 200 H190" />
+            <path pathLength="1" d="M320 200 H420" />
+            <path pathLength="1" d="M550 200 H740 V100 H775" />
+            <path pathLength="1" d="M550 200 H740 V330 H805" />
+            <path pathLength="1" d="M870 132 V298" />
+            <path pathLength="1" d="M485 338 V232" />
+          </g>
+
+          <!-- packets -->
+          <g class="packets">
+            <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0s"><mpath href="#r-in" /></animateMotion></circle>
+            <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite" begin="1.3s"><mpath href="#r-in" /></animateMotion></circle>
+            <circle r="4" class="alt"><animateMotion dur="3.4s" repeatCount="indefinite" begin="0.6s"><mpath href="#r-vpn" /></animateMotion></circle>
+            <rect x="-4" y="-4" width="8" height="8" class="bk"><animateMotion dur="1.8s" repeatCount="indefinite" begin="0.2s"><mpath href="#r-bk" /></animateMotion></rect>
+          </g>
+
+          <!-- link labels -->
+          <g class="tags">
+            <text x="748" y="160">trunk · VLANs</text>
+            <text x="882" y="220">PBS → NFS</text>
+            <text x="497" y="290">VPN</text>
+          </g>
+
+          <!-- nodes -->
+          <g class="node ghost" style="--d:0"><rect x="10" y="168" width="130" height="64" rx="32" /><text x="75" y="205" class="n-title">INTERNET</text></g>
+          <g class="node" style="--d:1"><rect x="190" y="168" width="130" height="64" /><text x="255" y="196" class="n-title">CLOUDFLARE</text><text x="255" y="216" class="n-sub">DNS · TLS</text></g>
+          <g class="node" style="--d:2"><rect x="420" y="168" width="130" height="64" /><text x="485" y="196" class="n-title">UNIFI</text><text x="485" y="216" class="n-sub">gateway · firewall</text></g>
+          <g class="node" style="--d:3"><rect x="775" y="58" width="190" height="74" /><text x="870" y="86" class="n-title">PROXMOX</text><text x="870" y="104" class="n-sub">VMs · Docker Compose</text><text x="870" y="120" class="n-sub">Traefik · Nginx · CrowdSec</text></g>
+          <g class="node" style="--d:4"><rect x="805" y="298" width="130" height="64" /><text x="870" y="326" class="n-title">TRUENAS</text><text x="870" y="346" class="n-sub">NFS · backups</text></g>
+          <g class="node ghost" style="--d:5"><rect x="420" y="338" width="130" height="64" rx="32" /><text x="485" y="366" class="n-title">REMOTE</text><text x="485" y="386" class="n-sub">VPN client</text></g>
+
+          <!-- callouts -->
+          <g class="callouts">
+            <g><circle cx="770" cy="44" r="13" /><text x="770" y="49">A</text></g>
+            <g><circle cx="950" cy="296" r="13" /><text x="950" y="301">B</text></g>
+            <g><circle cx="550" cy="152" r="13" /><text x="550" y="157">C</text></g>
+            <g><circle cx="190" cy="152" r="13" /><text x="190" y="157">D</text></g>
+          </g>
+        </svg>
       </div>
+      <p class="scroll-hint">← scroll diagram →</p>
 
-      <div class="timeline">
-        <article class="job">
-          <div class="job-meta">
-            <span class="job-date">Jun 2024 — Present</span>
-            <span class="job-loc">Singapore</span>
-          </div>
-          <div class="job-body">
-            <h4>Cloud Engineer <span class="at">@ NCS Group</span></h4>
-            <ul>
-              <li>Automated monthly RHEL patching across both clouds with <em>AWS Patch Manager</em> and <em>Azure Update Manager</em>, cutting patching time from 5 hours to 2 (60%).</li>
-              <li>Harden RHEL servers to the CIS Benchmark with <em>OpenSCAP</em>, and remediate weekly <em>Tenable Nessus</em> findings.</li>
-              <li>Provision infrastructure as code with <em>Terraform</em> via <em>GitLab CI/CD</em> and support application deployments.</li>
-              <li>Automate operational tasks with Bash, Python and Ansible, including scripts that cut monthly report generation from 8 hours to 4 (50%).</li>
-              <li>Implement monitoring with <em>AWS CloudWatch</em> and <em>Azure Monitor</em>, including custom logs, Log Analytics workspaces and Data Collection Rules.</li>
-              <li>Manage IAM/RBAC roles and review local user accounts monthly.</li>
-              <li>Administer Tectia servers used for SFTP file transfer, and handle certificate renewals and SSH key management.</li>
-              <li>Provide on-call standby support, joining incident calls and checking servers; prepare security audit evidence and mentor teammates.</li>
-            </ul>
-            <div class="tags">
-              <span>AWS</span><span>Azure</span><span>RHEL</span><span>Terraform</span><span>GitLab CI/CD</span><span>Ansible</span><span>OpenSCAP</span><span>Nessus</span><span>CloudWatch</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="job">
-          <div class="job-meta">
-            <span class="job-date">Jul 2021 — Dec 2021</span>
-            <span class="job-loc">Singapore</span>
-          </div>
-          <div class="job-body">
-            <h4>Full Stack Developer Intern <span class="at">@ Panasonic R&amp;D Center Singapore</span></h4>
-            <ul>
-              <li>Built face recognition server-client software for thermal-RGB cameras (Python, C++, Django) and a React data marketplace frontend.</li>
-            </ul>
-            <div class="tags">
-              <span>Python</span><span>C++</span><span>Django</span><span>React</span>
-            </div>
-          </div>
-        </article>
+      <div class="notes">
+        <div class="note reveal"><span class="note-id">A</span><h4>Virtualization</h4><p>Proxmox VMs and Docker apps run with Docker Compose and Git-managed configs, monitored with Grafana.</p></div>
+        <div class="note reveal"><span class="note-id">B</span><h4>Backup &amp; recovery</h4><p>Proxmox Backup Server writes to a TrueNAS NAS over NFS, with scheduled backups, retention and restore testing.</p></div>
+        <div class="note reveal"><span class="note-id">C</span><h4>Networking</h4><p>A UniFi gateway handles routing and firewalling, with purpose-based VLANs, firewall rules, DNS filtering, IPv4/IPv6 and VPN remote access.</p></div>
+        <div class="note reveal"><span class="note-id">D</span><h4>Edge security</h4><p>Services sit behind Traefik and Nginx reverse proxies with TLS, Cloudflare DNS and CrowdSec. Lab servers are patched and hardened.</p></div>
       </div>
     </section>
 
-    <!-- HOME LAB -->
-    <section class="container reveal" id="homelab">
-      <div class="section-head">
-        <span class="section-num">03</span>
-        <h3>Home Lab</h3>
-        <span class="section-sub">Aug 2022 — Present</span>
-      </div>
-      <p class="section-intro">A self-hosted environment I built and run myself, covering compute, storage, networking and security.</p>
+    <!-- ============ 04 SKILLS ============ -->
+    <section class="sheet" id="skills" data-sheet="04" data-title="Skills">
+      <header class="sheet-head reveal">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="sheet-meta"><span>Sheet 04 / 06</span><span>Rack elevation</span></div>
+        <h2>Skills</h2>
+      </header>
 
-      <div class="lab-diagram" aria-hidden="true">
-        <div class="lab-node">Cloudflare DNS</div>
-        <div class="lab-link"></div>
-        <div class="lab-node">OPNsense · VLANs</div>
-        <div class="lab-link"></div>
-        <div class="lab-node">Traefik / Nginx + CrowdSec</div>
-        <div class="lab-link"></div>
-        <div class="lab-node">Proxmox · Docker</div>
-        <div class="lab-link"></div>
-        <div class="lab-node">PBS → TrueNAS (NFS)</div>
-      </div>
-
-      <div class="cards">
-        <div class="card">
-          <div class="card-icon">▣</div>
-          <h4>Virtualization</h4>
-          <p>Proxmox VMs and Docker apps run with Docker Compose and Git-managed configs, monitored with Grafana.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">⟲</div>
-          <h4>Backup &amp; Recovery</h4>
-          <p>VMs backed up with Proxmox Backup Server to a TrueNAS NAS over NFS, with scheduled backups, retention and restore testing.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">⌗</div>
-          <h4>Networking</h4>
-          <p>Home network on OPNsense and UniFi with purpose-based VLANs, firewall rules, DNS filtering, IPv4/IPv6 and VPN remote access.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">⛨</div>
-          <h4>Edge Security</h4>
-          <p>Services sit behind Traefik and Nginx reverse proxies with TLS, Cloudflare DNS and CrowdSec. Lab servers are patched and hardened.</p>
+      <div class="rack-stage" id="rackStage">
+        <div class="rack">
+          <div class="rack-side" aria-hidden="true"></div>
+          <div class="unit" style="--i:0">
+            <div class="u-id"><span>U01</span>Cloud &amp; Infrastructure</div>
+            <ul class="u-mods"><li>AWS</li><li>Azure</li><li>Terraform</li><li>Linux (RHEL)</li><li>Docker</li><li>Proxmox</li><li>TrueNAS</li></ul>
+            <div class="u-leds"><i></i><i></i></div>
+          </div>
+          <div class="unit" style="--i:1">
+            <div class="u-id"><span>U02</span>Security &amp; Compliance</div>
+            <ul class="u-mods"><li>OpenSCAP</li><li>CIS Benchmark</li><li>Tenable Nessus</li><li>Patch management</li><li>IAM/RBAC</li><li>CrowdSec</li></ul>
+            <div class="u-leds"><i></i><i></i></div>
+          </div>
+          <div class="unit" style="--i:2">
+            <div class="u-id"><span>U03</span>CI/CD &amp; Automation</div>
+            <ul class="u-mods"><li>GitLab CI/CD</li><li>Git</li><li>Ansible</li><li>Bash</li><li>Python</li></ul>
+            <div class="u-leds"><i></i><i></i></div>
+          </div>
+          <div class="unit" style="--i:3">
+            <div class="u-id"><span>U04</span>Monitoring</div>
+            <ul class="u-mods"><li>AWS CloudWatch</li><li>Azure Monitor</li><li>Log Analytics</li><li>Grafana</li></ul>
+            <div class="u-leds"><i></i><i></i></div>
+          </div>
+          <div class="unit" style="--i:4">
+            <div class="u-id"><span>U05</span>Networking</div>
+            <ul class="u-mods"><li>OPNsense</li><li>UniFi</li><li>DNS</li><li>VLANs</li><li>IPv4/IPv6</li><li>VPN</li><li>Traefik</li><li>Nginx</li><li>Cloudflare</li></ul>
+            <div class="u-leds"><i></i><i></i></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SKILLS -->
-    <section class="container reveal" id="skills">
-      <div class="section-head">
-        <span class="section-num">04</span>
-        <h3>Skills</h3>
-      </div>
-      <div class="skills">
-        <div class="skill-group">
-          <h4>Cloud &amp; Infrastructure</h4>
-          <div class="tags"><span>AWS</span><span>Azure</span><span>Terraform</span><span>Linux (RHEL)</span><span>Docker</span><span>Proxmox</span><span>TrueNAS</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>Security &amp; Compliance</h4>
-          <div class="tags"><span>OpenSCAP</span><span>CIS Benchmark</span><span>Tenable Nessus</span><span>Patch management</span><span>IAM/RBAC</span><span>CrowdSec</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>CI/CD &amp; Automation</h4>
-          <div class="tags"><span>GitLab CI/CD</span><span>Git</span><span>Ansible</span><span>Bash</span><span>Python</span></div>
-        </div>
-        <div class="skill-group">
-          <h4>Monitoring</h4>
-          <div class="tags"><span>AWS CloudWatch</span><span>Azure Monitor</span><span>Log Analytics</span><span>Grafana</span></div>
-        </div>
-        <div class="skill-group wide">
-          <h4>Networking</h4>
-          <div class="tags"><span>OPNsense</span><span>UniFi</span><span>DNS</span><span>VLANs</span><span>IPv4/IPv6</span><span>VPN</span><span>Traefik</span><span>Nginx</span><span>Cloudflare</span></div>
-        </div>
-      </div>
-    </section>
+    <!-- ============ 05 EDUCATION ============ -->
+    <section class="sheet" id="education" data-sheet="05" data-title="Education">
+      <header class="sheet-head reveal">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="sheet-meta"><span>Sheet 05 / 06</span><span>Records</span></div>
+        <h2>Education</h2>
+      </header>
 
-    <!-- EDUCATION -->
-    <section class="container reveal" id="education">
-      <div class="section-head">
-        <span class="section-num">05</span>
-        <h3>Education &amp; Certifications</h3>
-      </div>
-      <div class="edu-grid">
-        <div class="card">
-          <span class="card-kicker">Aug 2020 — Dec 2023</span>
+      <div class="records">
+        <div class="record reveal">
+          <span class="stamp">NTU · 2023</span>
+          <p class="rec-date">Aug 2020 — Dec 2023</p>
           <h4>BEng, Electrical and Electronic Engineering</h4>
-          <p class="muted">Nanyang Technological University</p>
-          <p>Relevant modules: Enterprise Network Design, Computer Communication, Information Security.</p>
+          <p class="rec-org">Nanyang Technological University</p>
+          <p class="rec-body">Relevant modules: Enterprise Network Design, Computer Communication, Information Security.</p>
         </div>
-        <div class="card">
-          <span class="card-kicker">Sep 2025</span>
+        <div class="record reveal">
+          <span class="stamp">Certified</span>
+          <p class="rec-date">Sep 2025</p>
           <h4>ITIL 4 Foundation Certificate</h4>
-          <p class="muted">IT service management best practices</p>
+          <p class="rec-org">IT service management</p>
         </div>
-        <div class="card">
-          <span class="card-kicker">Languages</span>
+        <div class="record reveal">
+          <p class="rec-date">Languages</p>
           <h4>English &amp; Thai</h4>
-          <p class="muted">Native proficiency in both</p>
+          <p class="rec-org">Native proficiency in both</p>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="container contact reveal" id="contact">
-      <div class="section-head">
-        <span class="section-num">06</span>
-        <h3>Contact</h3>
+    <!-- ============ 06 CONTACT ============ -->
+    <section class="contact" id="contact" data-sheet="06" data-title="Contact">
+      <div class="contact-inner">
+        <div class="sheet-meta light"><span>Sheet 06 / 06</span><span>End of drawing</span></div>
+        <a class="big-link" href="mailto:natawat@hebnak.com" aria-label="Email natawat@hebnak.com">
+          <span class="roll">Let's talk</span><i>↗</i>
+        </a>
+        <p class="contact-lead">Open to cloud, infrastructure and DevOps roles. Email is the quickest way to reach me.</p>
+        <ul class="contact-links">
+          <li><span>Email</span><a href="mailto:natawat@hebnak.com">natawat@hebnak.com</a></li>
+          <li><span>LinkedIn</span><a href="https://linkedin.com/in/natawat-hebnak" target="_blank" rel="noopener">in/natawat-hebnak</a></li>
+          <li><span>GitHub</span><a href="https://github.com/minin0la" target="_blank" rel="noopener">minin0la</a></li>
+          <li><span>Resume</span><a href="Natawat_Hebnak_Cloud_Engineer_Resume_v13.pdf" download>Download PDF</a></li>
+        </ul>
       </div>
-      <div class="contact-box">
-        <h2>Let's work together.</h2>
-        <p>I'm open to cloud, infrastructure and DevOps roles. The quickest way to reach me is by email.</p>
-        <div class="hero-actions center">
-          <a href="mailto:natawat@hebnak.com" class="btn btn-primary">natawat@hebnak.com</a>
-          <a href="https://linkedin.com/in/natawat-hebnak" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/minin0la" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </div>
+      <footer class="footer">
+        <span>© <span id="year"></span> Natawat Hebnak</span>
+        <span>Drawn in HTML, CSS &amp; three.js</span>
+      </footer>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <span>© <span id="year"></span> Natawat Hebnak</span>
-      <span class="muted">Built with plain HTML, CSS &amp; JS</span>
-    </div>
-  </footer>
+  <!-- sheet indicator -->
+  <div class="sheet-indicator" aria-hidden="true">
+    <span id="sheetNo">00</span><span class="si-sep">/06</span><span id="sheetTitle">Overview</span>
+    <div class="si-bar"><div id="sheetBar"></div></div>
+  </div>
 
   <script src="script.js"></script>
+  <script type="module" src="fleet.js"></script>
 </body>
 </html>
