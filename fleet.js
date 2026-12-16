@@ -53,9 +53,9 @@ function init(host) {
   edgeGeo.setAttribute("position", new THREE.Float32BufferAttribute(edgePos, 3));
 
   const flat = (c) => new THREE.MeshBasicMaterial({ color: c, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
-  const top = PAPER.clone().lerp(INK, 0.09);
-  const sideX = PAPER.clone().lerp(INK, 0.035);
-  const sideZ = PAPER.clone().multiplyScalar(0.6);
+  const top = PAPER.clone().lerp(INK, 0.15);
+  const sideX = PAPER.clone().lerp(INK, 0.06);
+  const sideZ = PAPER.clone().lerp(INK, 0.02);
   // BoxGeometry groups: +x, -x, +y, -y, +z, -z
   const coolMats = [flat(sideX), flat(sideX), flat(top), flat(top), flat(sideZ), flat(sideZ)];
   const hotMats = [
