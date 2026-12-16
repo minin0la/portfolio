@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natawat Hebnak — Cloud Engineer</title>
+  <meta name="description" content="Natawat Hebnak — Cloud Engineer in Singapore working on AWS, Azure, RHEL, Terraform and security hardening." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="logo"><span class="prompt">~$</span> natawat</a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#homelab">Home Lab</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="eyebrow"><span class="dot"></span> Available for new opportunities · Singapore</p>
+        <h1>Natawat Hebnak</h1>
+        <h2 class="role">Cloud Engineer <span class="muted">/ AWS · Azure · RHEL</span></h2>
+        <p class="lead">
+          I keep fleets of Linux servers patched, hardened and observable across two clouds,
+          and I automate the repetitive parts with Terraform, Ansible, Bash and Python.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
+          <a href="Natawat_Hebnak_Cloud_Engineer_Resume_v13.pdf" class="btn btn-ghost" download>Download resume ↓</a>
+        </div>
+        <div class="socials">
+          <a href="https://github.com/minin0la" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/natawat-hebnak" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:natawat@hebnak.com">natawat@hebnak.com</a>
+        </div>
+      </div>
+
+      <div class="terminal" aria-label="Terminal summary">
+        <div class="terminal-bar">
+          <span class="tl red"></span><span class="tl yellow"></span><span class="tl green"></span>
+          <span class="terminal-title">natawat@cloud: ~</span>
+        </div>
+        <pre class="terminal-body"><code id="typed"></code><span class="cursor">▋</span></pre>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="container stats" id="about">
+      <div class="stat"><span class="stat-num">90+</span><span class="stat-label">RHEL VMs managed</span></div>
+      <div class="stat"><span class="stat-num">2</span><span class="stat-label">Clouds: AWS &amp; Azure</span></div>
+      <div class="stat"><span class="stat-num">2.5+</span><span class="stat-label">Years in cloud engineering</span></div>
+      <div class="stat"><span class="stat-num">CIS</span><span class="stat-label">Hardened with OpenSCAP</span></div>
+    </section>
+
+    <section class="container about reveal">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h3>About</h3>
+      </div>
+      <div class="about-grid">
+        <p>
+          I'm a Cloud Engineer at <strong>NCS Group</strong> with 2.5+ years of experience managing
+          90+ RHEL Linux VMs on AWS and Azure. My day-to-day centres on
+          <strong>patching automation</strong>, <strong>CIS hardening</strong>,
+          <strong>vulnerability remediation</strong> and <strong>Terraform with GitLab CI/CD</strong>.
+        </p>
+        <p>
+          Outside work I run a self-hosted home lab: Proxmox virtualization, backups to a TrueNAS NAS,
+          and a segmented VLAN network on OPNsense and UniFi. It's where I try out the tools before I trust them
+          in production.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="container reveal" id="experience">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h3>Experience</h3>
+      </div>
+
+      <div class="timeline">
+        <article class="job">
+          <div class="job-meta">
+            <span class="job-date">Jun 2024 — Present</span>
+            <span class="job-loc">Singapore</span>
+          </div>
+          <div class="job-body">
+            <h4>Cloud Engineer <span class="at">@ NCS Group</span></h4>
+            <ul>
+              <li>Automated monthly RHEL patching across both clouds with <em>AWS Patch Manager</em> and <em>Azure Update Manager</em>, cutting patching time from 5 hours to 2 (60%).</li>
+              <li>Harden RHEL servers to the CIS Benchmark with <em>OpenSCAP</em>, and remediate weekly <em>Tenable Nessus</em> findings.</li>
+              <li>Provision infrastructure as code with <em>Terraform</em> via <em>GitLab CI/CD</em> and support application deployments.</li>
+              <li>Automate operational tasks with Bash, Python and Ansible, including scripts that cut monthly report generation from 8 hours to 4 (50%).</li>
+              <li>Implement monitoring with <em>AWS CloudWatch</em> and <em>Azure Monitor</em>, including custom logs, Log Analytics workspaces and Data Collection Rules.</li>
+              <li>Manage IAM/RBAC roles and review local user accounts monthly.</li>
+              <li>Administer Tectia servers used for SFTP file transfer, and handle certificate renewals and SSH key management.</li>
+              <li>Provide on-call standby support, joining incident calls and checking servers; prepare security audit evidence and mentor teammates.</li>
+            </ul>
+            <div class="tags">
+              <span>AWS</span><span>Azure</span><span>RHEL</span><span>Terraform</span><span>GitLab CI/CD</span><span>Ansible</span><span>OpenSCAP</span><span>Nessus</span><span>CloudWatch</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-meta">
+            <span class="job-date">Jul 2021 — Dec 2021</span>
+            <span class="job-loc">Singapore</span>
+          </div>
+          <div class="job-body">
+            <h4>Full Stack Developer Intern <span class="at">@ Panasonic R&amp;D Center Singapore</span></h4>
+            <ul>
+              <li>Built face recognition server-client software for thermal-RGB cameras (Python, C++, Django) and a React data marketplace frontend.</li>
+            </ul>
+            <div class="tags">
+              <span>Python</span><span>C++</span><span>Django</span><span>React</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOME LAB -->
+    <section class="container reveal" id="homelab">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h3>Home Lab</h3>
+        <span class="section-sub">Aug 2022 — Present</span>
+      </div>
+      <p class="section-intro">A self-hosted environment I built and run myself, covering compute, storage, networking and security.</p>
+
+      <div class="lab-diagram" aria-hidden="true">
+        <div class="lab-node">Cloudflare DNS</div>
+        <div class="lab-link"></div>
+        <div class="lab-node">OPNsense · VLANs</div>
+        <div class="lab-link"></div>
+        <div class="lab-node">Traefik / Nginx + CrowdSec</div>
+        <div class="lab-link"></div>
+        <div class="lab-node">Proxmox · Docker</div>
+        <div class="lab-link"></div>
+        <div class="lab-node">PBS → TrueNAS (NFS)</div>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-icon">▣</div>
+          <h4>Virtualization</h4>
+          <p>Proxmox VMs and Docker apps run with Docker Compose and Git-managed configs, monitored with Grafana.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⟲</div>
+          <h4>Backup &amp; Recovery</h4>
+          <p>VMs backed up with Proxmox Backup Server to a TrueNAS NAS over NFS, with scheduled backups, retention and restore testing.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⌗</div>
+          <h4>Networking</h4>
+          <p>Home network on OPNsense and UniFi with purpose-based VLANs, firewall rules, DNS filtering, IPv4/IPv6 and VPN remote access.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⛨</div>
+          <h4>Edge Security</h4>
+          <p>Services sit behind Traefik and Nginx reverse proxies with TLS, Cloudflare DNS and CrowdSec. Lab servers are patched and hardened.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="container reveal" id="skills">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h3>Skills</h3>
+      </div>
+      <div class="skills">
+        <div class="skill-group">
+          <h4>Cloud &amp; Infrastructure</h4>
+          <div class="tags"><span>AWS</span><span>Azure</span><span>Terraform</span><span>Linux (RHEL)</span><span>Docker</span><span>Proxmox</span><span>TrueNAS</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Security &amp; Compliance</h4>
+          <div class="tags"><span>OpenSCAP</span><span>CIS Benchmark</span><span>Tenable Nessus</span><span>Patch management</span><span>IAM/RBAC</span><span>CrowdSec</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>CI/CD &amp; Automation</h4>
+          <div class="tags"><span>GitLab CI/CD</span><span>Git</span><span>Ansible</span><span>Bash</span><span>Python</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Monitoring</h4>
+          <div class="tags"><span>AWS CloudWatch</span><span>Azure Monitor</span><span>Log Analytics</span><span>Grafana</span></div>
+        </div>
+        <div class="skill-group wide">
+          <h4>Networking</h4>
+          <div class="tags"><span>OPNsense</span><span>UniFi</span><span>DNS</span><span>VLANs</span><span>IPv4/IPv6</span><span>VPN</span><span>Traefik</span><span>Nginx</span><span>Cloudflare</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="container reveal" id="education">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h3>Education &amp; Certifications</h3>
+      </div>
+      <div class="edu-grid">
+        <div class="card">
+          <span class="card-kicker">Aug 2020 — Dec 2023</span>
+          <h4>BEng, Electrical and Electronic Engineering</h4>
+          <p class="muted">Nanyang Technological University</p>
+          <p>Relevant modules: Enterprise Network Design, Computer Communication, Information Security.</p>
+        </div>
+        <div class="card">
+          <span class="card-kicker">Sep 2025</span>
+          <h4>ITIL 4 Foundation Certificate</h4>
+          <p class="muted">IT service management best practices</p>
+        </div>
+        <div class="card">
+          <span class="card-kicker">Languages</span>
+          <h4>English &amp; Thai</h4>
+          <p class="muted">Native proficiency in both</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="container contact reveal" id="contact">
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <h3>Contact</h3>
+      </div>
+      <div class="contact-box">
+        <h2>Let's work together.</h2>
+        <p>I'm open to cloud, infrastructure and DevOps roles. The quickest way to reach me is by email.</p>
+        <div class="hero-actions center">
+          <a href="mailto:natawat@hebnak.com" class="btn btn-primary">natawat@hebnak.com</a>
+          <a href="https://linkedin.com/in/natawat-hebnak" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/minin0la" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© <span id="year"></span> Natawat Hebnak</span>
+      <span class="muted">Built with plain HTML, CSS &amp; JS</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
